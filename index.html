@@ -1,350 +1,225 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Resonix Studio — Intelligent Audio Search & AI Sound Library</title>
-<meta name="description" content="Resonix Studio is a professional desktop app with intelligent AI-powered audio search. Chat with it like ChatGPT to find the perfect sound from your library instantly. Includes 10,000+ free sounds and AI sound generation.">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0b0d12;--bg2:#12161f;--card:#161c28;--tx:#e8eaf2;--mut:#9aa3b5;--dim:#6b7484;--ln:#232a38;--ac:#8b7cff;--ac2:#5b6ee0;--wa:#25d366;--gold:#d4a017}
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden}
-img{max-width:100%;height:auto}
-
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,13,18,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
-nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
-nav .logo img{width:32px;height:32px;border-radius:8px}
-nav .links{display:flex;gap:24px;align-items:center}
-nav .links a{color:var(--mut);text-decoration:none;font-size:14px;transition:.2s}
-nav .links a:hover{color:var(--tx)}
-nav .btn-nav{background:var(--ac);color:#fff;padding:8px 18px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;transition:.2s}
-nav .btn-nav:hover{filter:brightness(1.15)}
-
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;background:radial-gradient(ellipse at 50% 0%,rgba(139,124,255,.15),transparent 60%),var(--bg)}
-.hero-logo{width:96px;height:96px;border-radius:24px;margin-bottom:24px;box-shadow:0 8px 32px rgba(139,124,255,.3)}
-.hero h1{font-size:clamp(36px,6vw,64px);font-weight:900;margin-bottom:16px;background:linear-gradient(135deg,#fff,#a29bfe);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
-.hero .tagline{font-size:clamp(16px,2.5vw,22px);color:var(--mut);max-width:700px;margin:0 auto 32px}
-.hero .cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;cursor:pointer;border:none}
-.btn-pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 4px 16px rgba(139,124,255,.3)}
-.btn-pri:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(139,124,255,.4)}
-.btn-wa{background:var(--wa);color:#06220f}
-.btn-wa:hover{filter:brightness(1.1)}
-.btn-sec{background:rgba(255,255,255,.06);color:var(--tx);border:1px solid var(--ln)}
-.btn-sec:hover{background:rgba(255,255,255,.1)}
-.hero-stats{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.stat{text-align:center}
-.stat b{display:block;font-size:28px;font-weight:800;color:var(--ac)}
-.stat span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
-
-.section{max-width:1100px;margin:0 auto;padding:80px 24px}
-.section-title{text-align:center;margin-bottom:48px}
-.section-title h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
-.section-title p{color:var(--mut);font-size:16px;max-width:600px;margin:0 auto}
-.section-title .badge{display:inline-block;background:rgba(139,124,255,.1);border:1px solid rgba(139,124,255,.3);color:var(--ac);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:16px}
-
-/* Chat demo */
-.chat-demo{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:32px;max-width:700px;margin:0 auto}
-.chat-msg{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
-.chat-msg .avatar{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.chat-msg.user .avatar{background:rgba(255,255,255,.08)}
-.chat-msg.ai .avatar{background:var(--ac)}
-.chat-msg .bubble{background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--mut);max-width:80%}
-.chat-msg.user .bubble{background:rgba(139,124,255,.08);border-color:rgba(139,124,255,.2);color:var(--tx)}
-.chat-msg.ai .bubble b{color:var(--ac)}
-.chat-input{display:flex;gap:8px;margin-top:16px}
-.chat-input input{flex:1;background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:10px;padding:12px 16px;color:var(--tx);font-size:14px;outline:none}
-.chat-input input:focus{border-color:var(--ac)}
-.chat-input button{background:var(--ac);color:#fff;border:none;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer}
-
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.feature{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:28px;transition:.2s}
-.feature:hover{border-color:rgba(139,124,255,.3);transform:translateY(-2px)}
-.feature-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;background:rgba(139,124,255,.1)}
-.feature h3{font-size:17px;margin-bottom:8px;color:#fff}
-.feature p{color:var(--mut);font-size:14px;line-height:1.6}
-
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:step}
-.step{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:28px;position:relative;counter-increment:step}
-.step::before{content:counter(step);position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;background:var(--ac);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
-.step h3{font-size:16px;margin-bottom:8px;color:#fff;margin-top:8px}
-.step p{color:var(--mut);font-size:13.5px}
-
-.soundpack{background:linear-gradient(135deg,rgba(139,124,255,.08),rgba(91,110,224,.05));border:1px solid rgba(139,124,255,.2);border-radius:20px;padding:48px;text-align:center}
-.soundpack h2{font-size:32px;margin-bottom:12px}
-.soundpack p{color:var(--mut);max-width:600px;margin:0 auto 24px;font-size:15px}
-.soundpack-features{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:24px 0}
-.spf{background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:10px;padding:12px 20px;font-size:13px;color:var(--mut)}
-.spf b{color:var(--tx)}
-
-.purchase{background:var(--bg2);border:1px solid var(--ln);border-radius:20px;padding:48px;text-align:center;max-width:700px;margin:0 auto}
-.purchase h2{font-size:32px;margin-bottom:8px}
-.purchase .price{font-size:48px;font-weight:900;color:var(--ac);margin:16px 0}
-.purchase .price small{font-size:16px;color:var(--mut);font-weight:400}
-.purchase p{color:var(--mut);margin-bottom:24px}
-.purchase .includes{list-style:none;text-align:left;max-width:400px;margin:0 auto 24px}
-.purchase .includes li{padding:6px 0;color:var(--mut);font-size:14px}
-.purchase .includes li::before{content:"✓ ";color:var(--wa);font-weight:700}
-
-.faq{max-width:800px;margin:0 auto}
-.faq-item{border-bottom:1px solid var(--ln);padding:20px 0}
-.faq-item h3{font-size:16px;margin-bottom:8px;color:#fff;cursor:pointer}
-.faq-item p{color:var(--mut);font-size:14px;line-height:1.6}
-
-footer{border-top:1px solid var(--ln);padding:40px 24px;text-align:center;color:var(--dim);font-size:13px}
-footer .links{display:flex;gap:24px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
-footer .links a{color:var(--mut);text-decoration:none;font-size:13px}
-footer .links a:hover{color:var(--tx)}
-
-@media(max-width:768px){
-  nav .links{display:none}
-  .hero-stats{gap:24px}
-  .soundpack,.purchase{padding:32px 20px}
-  .chat-demo{padding:20px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resonix Studio is a Windows app that finds any sound in your library by describing it in plain language. AI search, sound assistant, generation and editing — all offline.">
+  <meta property="og:title" content="Resonix Studio — Find any sound by describing it">
+  <meta property="og:description" content="AI sound search, assistant, generation and editing for your local sound library. One-time licence, works offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://naimhossain332332-a11y.github.io/resonixstudio-website/resonix.png">
+  <title>Resonix Studio — AI Sound Search for Windows</title>
+  <link rel="icon" href="resonix.png">
+  <link rel="canonical" href="https://naimhossain332332-a11y.github.io/resonixstudio-website/">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Nav -->
-<nav>
-  <a href="#" class="logo"><img src="resonix.png" alt="Resonix Studio"> Resonix Studio</a>
-  <div class="links">
-    <a href="#search">AI Search</a>
-    <a href="#features">Features</a>
-    <a href="#soundpack">Sound Pack</a>
-    <a href="#purchase">Buy</a>
-    <a href="#faq">FAQ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><img src="resonix.png" alt="Resonix Studio logo"> Resonix Studio</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#licence">Licence</a>
+      <a href="#specs">Requirements</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-buy" href="https://wa.me/8801992689794?text=Hi%21%20I%20want%20to%20buy%20a%20Resonix%20Studio%20licence%20key.">Buy on WhatsApp</a>
+    </nav>
   </div>
-  <a href="https://wa.me/8801992689794?text=Hi!%20I%20want%20to%20buy%20Resonix%20Studio." class="btn-nav">Buy on WhatsApp</a>
-</nav>
+</header>
 
-<!-- Hero -->
-<section class="hero">
-  <img src="resonix.png" alt="Resonix Studio" class="hero-logo">
-  <h1>Resonix Studio</h1>
-  <p class="tagline">Chat with your sound library like ChatGPT. Find the perfect sound in seconds from thousands of files — just describe what you need in plain language.</p>
-  <div class="cta">
-    <a href="https://github.com/naimhossain332332-a11y/resonixstudio-website/releases/download/v1.1.0/ResonixStudio-Setup.exe" class="btn btn-pri">⬇ Download Resonix Studio</a>
-    <a href="https://mega.nz/folder/r4AQlY7A#8iYWcxD_D0FMCstAGIErWA" class="btn btn-sec">🎁 Download Free Sound Pack</a>
-    <a href="https://wa.me/8801992689794?text=Hi!%20I%20want%20to%20buy%20Resonix%20Studio." class="btn btn-wa">💬 Buy on WhatsApp</a>
-  </div>
-  <div class="hero-stats">
-    <div class="stat"><b>Chat</b><span>Like ChatGPT</span></div>
-    <div class="stat"><b>10,000+</b><span>Sounds Free</span></div>
-    <div class="stat"><b>AI</b><span>Semantic Search</span></div>
-    <div class="stat"><b>∞</b><span>Never Expires</span></div>
-  </div>
-</section>
+<main id="top">
 
-<!-- Chat Demo -->
-<section class="section" id="search">
-  <div class="section-title">
-    <span class="badge">AI-Powered Search</span>
-    <h2>Find Any Sound by Just Talking</h2>
-    <p>Describe what you need in plain language — Resonix Studio finds it instantly from your entire library</p>
-  </div>
-  <div class="chat-demo">
-    <div class="chat-msg user">
-      <div class="avatar">👤</div>
-      <div class="bubble">I need a deep, rumbling thunder sound with heavy rain in the background</div>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">For Windows · 64-bit</p>
+        <h1>Find any sound by just describing it.</h1>
+        <p>Resonix Studio searches your own sound library using AI. Type what you need in plain language — a deep rumble, soft rain, a warm cinematic whoosh — and get the right file in seconds. Everything runs on your PC.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/naimhossain332332-a11y/resonixstudio-website/releases/latest/download/ResonixStudio-Setup.exe">Download installer</a>
+          <a class="btn btn-ghost" href="#licence">How activation works</a>
+        </div>
+        <p class="hero-note">One-time licence · No subscription · No account · Works offline</p>
+      </div>
+      <aside class="hero-card">
+        <h2>What you get</h2>
+        <ul>
+          <li>Semantic AI search over your own library</li>
+          <li>AI Sound Assistant with saved chats</li>
+          <li>Text-to-sound generation</li>
+          <li>Waveform player, editing and playlists</li>
+          <li>10,000-sound pack with your licence</li>
+        </ul>
+      </aside>
     </div>
-    <div class="chat-msg ai">
-      <div class="avatar">R</div>
-      <div class="bubble"><b>Found 8 matching sounds:</b><br>1. thunder_heavy_rain_03.wav — 98% match<br>2. storm_rumble_close.wav — 94% match<br>3. thunder_distant_roll.wav — 91% match<br><br>Would you like me to find more variations or something with less rain?</div>
-    </div>
-    <div class="chat-msg user">
-      <div class="avatar">👤</div>
-      <div class="bubble">Something more cinematic, like a movie thunder</div>
-    </div>
-    <div class="chat-msg ai">
-      <div class="avatar">R</div>
-      <div class="bubble"><b>Found 5 cinematic thunder sounds:</b><br>1. thunder_cinematic_boom.wav — 97% match<br>2. movie_thunder_strike.wav — 93% match<br><br>Drag any of these directly into your timeline!</div>
-    </div>
-    <div class="chat-input">
-      <input type="text" placeholder="Describe the sound you need..." readonly>
-      <button>Send</button>
-    </div>
-  </div>
-  <p style="text-align:center;color:var(--dim);font-size:13px;margin-top:16px">* Interactive demo — actual app uses AI to search your real sound library</p>
-</section>
+  </section>
 
-<!-- Features -->
-<section class="section" id="features">
-  <div class="section-title">
-    <span class="badge">Features</span>
-    <h2>Intelligent Audio Search, Powered by AI</h2>
-    <p>The smartest way to find sounds in your library</p>
-  </div>
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">💬</div>
-      <h3>Chat-Based Sound Search</h3>
-      <p>Talk to your sound library like ChatGPT. Describe what you need in natural language — Resonix Studio understands context, mood, and intent to find the perfect match.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🧠</div>
-      <h3>Semantic AI Search</h3>
-      <p>Not just keyword matching. AI analyses the actual audio content — timbre, rhythm, mood, texture — to find sounds that match your description even if the filename says nothing.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">📚</div>
-      <h3>Search Any Library Size</h3>
-      <p>Import folders with thousands of sounds. Resonix Studio indexes everything and searches your entire collection in milliseconds. No matter how big your library grows.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🎯</div>
-      <h3>Accurate Results</h3>
-      <p>Get ranked results with match percentages. The most relevant sounds appear first, so you spend less time searching and more time creating.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🎵</div>
-      <h3>AI Sound Generation (Extra)</h3>
-      <p>Can't find the exact sound? Generate one from text using MOSS-SoundEffect 2.0. Create whooshes, impacts, ambience, Foley, and more — on demand.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🔒</div>
-      <h3>100% Offline & Private</h3>
-      <p>All AI processing runs locally on your PC. No cloud, no subscriptions, no data collection. Your sounds and searches stay on your machine.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">✂️</div>
-      <h3>Audio Trimming & Export</h3>
-      <p>Trim, rename, and export sounds in multiple formats. Build playlists, mark favorites, and organize your library your way.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🎧</div>
-      <h3>Multi-Format Support</h3>
-      <p>Supports WAV, MP3, OGG, FLAC, M4A, and AIFF files. Import any audio folder and Resonix Studio handles the rest.</p>
-    </div>
-  </div>
-</section>
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Everything in one app</h2>
+        <p>Built for sound designers, video editors, musicians and anyone with a large audio library.</p>
+      </div>
+      <div class="grid">
 
-<!-- How it works -->
-<section class="section" id="how" style="background:var(--bg2)">
-  <div class="section-title">
-    <span class="badge">How It Works</span>
-    <h2>From Download to Finding Sounds — In Minutes</h2>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <h3>Download & Install</h3>
-      <p>Download the installer and run it. Resonix Studio installs like any Windows app.</p>
-    </div>
-    <div class="step">
-      <h3>Activate</h3>
-      <p>Enter your license key. Activation is instant and fully offline.</p>
-    </div>
-    <div class="step">
-      <h3>Import Your Sounds</h3>
-      <p>Point Resonix Studio to your sound folders. AI indexes everything automatically.</p>
-    </div>
-    <div class="step">
-      <h3>Start Chatting</h3>
-      <p>Describe what you need — Resonix finds it instantly. Generate new sounds if you can't find the right one.</p>
-    </div>
-  </div>
-</section>
+        <article class="card"><span class="tag">Search</span><h3>Semantic AI search</h3><p>Describe a sound in normal words. Resonix searches the audio content — mood, texture, rhythm and timbre — not just the filename. Results are ranked with match percentages.</p></article>
 
-<!-- Sound Pack -->
-<section class="section" id="soundpack">
-  <div class="soundpack">
-    <h2>🎁 Free 10,000 Sound Pack — Forever Free</h2>
-    <p>Every purchase includes a free pack of 10,000 high-quality background music tracks and sound effects. Free forever — no extra charges, no subscriptions.</p>
-    <div class="soundpack-features">
-      <div class="spf"><b>4,000+</b> Sound Effects</div>
-      <div class="spf"><b>3,000+</b> Background Music</div>
-      <div class="spf"><b>3,000+</b> Ambience & Foley</div>
-      <div class="spf"><b>WAV + MP3</b> Formats</div>
-    </div>
-    <a href="https://mega.nz/folder/r4AQlY7A#8iYWcxD_D0FMCstAGIErWA" class="btn btn-sec">⬇ Download Sound Pack (Free Forever)</a>
-    <p style="color:var(--dim);font-size:12px;margin-top:16px">Available to licensed users. Download link sent with your license PDF.</p>
-  </div>
-</section>
+        <article class="card"><span class="tag">Search</span><h3>AI Refine</h3><p>Turn on AI Refine and the local AI rewrites your request into several precise sound descriptions, then searches with all of them. Falls back to normal search if the AI is not ready.</p></article>
 
-<!-- Purchase -->
-<section class="section" id="purchase">
-  <div class="purchase">
-    <span class="badge" style="background:rgba(212,160,23,.1);border-color:rgba(212,160,23,.3);color:var(--gold)">One-Time Purchase</span>
-    <h2>Get Resonix Studio</h2>
-    <div class="price">Contact for Price <small>via WhatsApp</small></div>
-    <p>No subscriptions. No recurring fees. Buy once, use forever.</p>
-    <ul class="includes">
-      <li>Resonix Studio full version</li>
-      <li>Chat-based AI sound search (like ChatGPT)</li>
-      <li>Semantic search across your entire library</li>
-      <li>AI sound generation (extra feature)</li>
-      <li>Free 10,000 sound pack (forever free)</li>
-      <li>All future updates included</li>
-      <li>Offline activation — no internet needed after setup</li>
-      <li>Priority WhatsApp support</li>
-    </ul>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="https://github.com/naimhossain332332-a11y/resonixstudio-website/releases/download/v1.1.0/ResonixStudio-Setup.exe" class="btn btn-pri">⬇ Download Installer</a>
-      <a href="https://wa.me/8801992689794?text=Hi!%20I%20want%20to%20buy%20Resonix%20Studio." class="btn btn-wa">💬 Buy on WhatsApp</a>
-    </div>
-    <p style="color:var(--dim);font-size:12px;margin-top:16px">Payment via bKash, Nagad, or bank transfer. License key delivered via WhatsApp.</p>
-  </div>
-</section>
+        <article class="card"><span class="tag">Search</span><h3>Find Similar</h3><p>Found one good sound? Click Find Similar to locate other files in your library with the same character.</p></article>
 
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="section-title">
-    <span class="badge">FAQ</span>
-    <h2>Frequently Asked Questions</h2>
-  </div>
-  <div class="faq">
-    <div class="faq-item">
-      <h3>What is Resonix Studio?</h3>
-      <p>Resonix Studio is a desktop application for Windows that lets you search your sound library using AI — just describe what you need in plain language, like chatting with ChatGPT. It also includes AI sound generation as an extra feature.</p>
-    </div>
-    <div class="faq-item">
-      <h3>How does the AI search work?</h3>
-      <p>Resonix Studio uses AI to understand the meaning of your search query, not just keywords. It analyses the actual audio content (timbre, rhythm, mood, texture) and matches it to your description. You can ask for "a deep rumbling thunder with heavy rain" and it finds the best matches.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Can I search through thousands of sounds?</h3>
-      <p>Yes! Resonix Studio indexes your entire library and searches through thousands of sounds in milliseconds. The more sounds you have, the better the search results.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Does it require internet?</h3>
-      <p>Only for the initial download of AI models (~7 GB, one-time). After that, everything works 100% offline — searching, generation, and library management.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What are the system requirements?</h3>
-      <p>Windows 10/11 (64-bit), 8 GB RAM minimum (16 GB recommended), 10 GB free disk space. Optional: Vulkan-compatible GPU for faster processing.</p>
-    </div>
-    <div class="faq-item">
-      <h3>How does licensing work?</h3>
-      <p>You receive a unique license key via WhatsApp after purchase. Enter it in the app to unlock. The key never expires, works offline, and can be transferred to another PC using Settings → Deactivate.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Is the 10,000 sound pack really free forever?</h3>
-      <p>Yes! The 10,000 sound pack is included free with your purchase and is free forever. No extra charges, no subscriptions, no time limits.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Can I use the sounds commercially?</h3>
-      <p>Yes! All sounds you find and the included 10,000 sound pack are licensed for commercial use in your projects.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What payment methods do you accept?</h3>
-      <p>bKash, Nagad, and bank transfer. Contact us on WhatsApp to arrange payment.</p>
-    </div>
-  </div>
-</section>
+        <article class="card"><span class="tag">Search</span><h3>Unified history</h3><p>Recent searches and chat sessions in one dropdown. Type to filter both, use arrow keys, remove single entries or clear everything.</p></article>
 
-<!-- Footer -->
-<footer>
-  <div class="links">
-    <a href="#search">AI Search</a>
-    <a href="#features">Features</a>
-    <a href="#soundpack">Sound Pack</a>
-    <a href="#purchase">Buy</a>
-    <a href="#faq">FAQ</a>
-    <a href="https://wa.me/8801992689794?text=Hi!%20I%20have%20a%20question%20about%20Resonix%20Studio." target="_blank">WhatsApp Support</a>
+        <article class="card"><span class="tag">Assistant</span><h3>AI Sound Assistant</h3><p>A chat-style sound researcher with multiple saved sessions. Rename, delete, search and revisit chats. Follow-ups like “softer” or “more distant” refine the last sound.</p></article>
+
+        <article class="card"><span class="tag">Assistant</span><h3>Local AI planning</h3><p>The assistant builds several English acoustic descriptions, checks top candidates against the waveform, and searches only your indexed sounds — never the internet.</p></article>
+
+        <article class="card"><span class="tag">Assistant</span><h3>Multilingual input</h3><p>Requests in other languages are understood and answered in English. Conversation memory grows with your chat and compacts old turns automatically.</p></article>
+
+        <article class="card"><span class="tag">Generation</span><h3>Text-to-sound generation</h3><p>MOSS-SoundEffect 2.0 runs locally. Set prompt, duration (3–30 seconds), quality, guidance, seed and up to four variations. Generation can be cancelled.</p></article>
+
+        <article class="card"><span class="tag">Generation</span><h3>Outputs area</h3><p>Generated files are kept separate from your library, with waveforms, play-in-player, drag-out, trim, rename and delete.</p></article>
+
+        <article class="card"><span class="tag">Player</span><h3>Full playback controls</h3><p>Play, pause, loop, volume, speed from 0.5× to 2×, previous and next, keyboard seeking and auto-play on selection.</p></article>
+
+        <article class="card"><span class="tag">Player</span><h3>Waveform tools</h3><p>Click to seek, right-drag to select a region, plain drag to scrub, and drag a sound or selection straight into another app or timeline. Zoom with Alt, pan with Ctrl, reset with Alt+double-click.</p></article>
+
+        <article class="card"><span class="tag">Player</span><h3>Metadata inspector</h3><p>See format, bitrate, sample rate, channels, duration and bit depth. Compressed formats show “Unknown” rather than guessing.</p></article>
+
+        <article class="card"><span class="tag">Editing</span><h3>Non-destructive editing</h3><p>Normalize, fade in/out, remove silence, convert to mono, change speed, reduce rumble, muffle or remove hiss. Edits are saved as new files — originals are never touched.</p></article>
+
+        <article class="card"><span class="tag">Library</span><h3>In-place indexing</h3><p>Add your existing folders. Resonix stores metadata and embeddings only — no copying, moving or modifying your audio. Background rescans keep the index up to date.</p></article>
+
+        <article class="card"><span class="tag">Library</span><h3>Index controls</h3><p>Start, pause, resume, cancel, rescan, retry failed files, reprocess, optimize the database or clear data. Progress shows counts, current file and time remaining.</p></article>
+
+        <article class="card"><span class="tag">Library</span><h3>Duplicate detection</h3><p>Identical files are detected by hash and not analysed twice, saving time on large collections.</p></article>
+
+        <article class="card"><span class="tag">Library</span><h3>Favorites & playlists</h3><p>Build playlists, add or remove sounds, and keep favorites separate from generated outputs.</p></article>
+
+        <article class="card"><span class="tag">Library</span><h3>Many formats</h3><p>Import WAV, MP3, OGG, FLAC, M4A, AIFF/AIF, Opus, AAC and WMA.</p></article>
+
+        <article class="card"><span class="tag">Workspace</span><h3>Make it yours</h3><p>Collapsible and resizable sidebar, resizable Create panels, and customizable keyboard shortcuts with reset.</p></article>
+
+        <article class="card"><span class="tag">Privacy</span><h3>Local-first and private</h3><p>Search, chat, generation and editing happen on your PC. No account, no cloud processing, no telemetry. Internet is only needed for setup and the first model download.</p></article>
+
+        <article class="card"><span class="tag">Reliability</span><h3>Clean shutdown</h3><p>Closing the app stops all local services. A Windows safety net also cleans up child processes if the app crashes or is force-closed.</p></article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>From download to searching in minutes</h2>
+        <p>The installer is straightforward. The only extra step is entering the licence key we send you.</p>
+      </div>
+      <div class="grid steps">
+        <div class="step"><h3>Download and install</h3><p>Run the installer. Resonix Studio installs like any other Windows app.</p></div>
+        <div class="step"><h3>Add your sound folders</h3><p>Point Resonix at the folders you already have. Indexing runs in the background and never changes your files.</p></div>
+        <div class="step"><h3>Start searching</h3><p>Type what you need in the search box, use AI Refine, or open the AI Sound Assistant and chat naturally.</p></div>
+        <div class="step"><h3>Create and edit</h3><p>Generate new sounds from text, trim or clean up existing ones, and drag results straight into your editor.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="licence">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Licence and activation</h2>
+        <p>Resonix Studio is a paid app with a one-time licence. There is no subscription and no recurring fee.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>1. Order on WhatsApp</h3><p>Message us using the Buy button. Tell us your name and we arrange payment by bKash, Nagad or bank transfer.</p></article>
+        <article class="card"><h3>2. Get your licence PDF</h3><p>We generate your personal licence key and send a PDF with your name and the key. We also send the 10,000-sound pack link.</p></article>
+        <article class="card"><h3>3. Activate offline</h3><p>On first launch, enter the key once. Activation is verified 100% offline, never expires and needs no account or internet check.</p></article>
+        <article class="card"><h3>4. Keep it safe</h3><p>Save the PDF, take a screenshot, or write down the key. If you reinstall or move to another PC, use Settings → Deactivate first, then enter the same key again.</p></article>
+      </div>
+      <div class="notice"><strong>Important:</strong> your licence key is personal. Keep your PDF or screenshot somewhere safe — we cannot reissue a lost key from the app itself. Contact us on WhatsApp if you need help.</div>
+    </div>
+  </section>
+
+  <section id="included" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What is included</h2>
+        <p>Everything you need to start, with no hidden monthly costs.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>Resonix Studio installer</h3><p>The full Windows app, downloaded from the release page on this repository.</p></article>
+        <article class="card"><h3>Personal licence key</h3><p>Delivered as a clean PDF with your name. One payment, no expiry.</p></article>
+        <article class="card"><h3>10,000-sound pack</h3><p>Sound effects, music and ambience in WAV and MP3. The download link is sent with your licence PDF and is free forever.</p></article>
+        <article class="card"><h3>Future updates</h3><p>All future updates of Resonix Studio are included with your licence.</p></article>
+        <article class="card"><h3>Priority WhatsApp support</h3><p>Questions about installation, activation or indexing? Message us and we will help.</p></article>
+        <article class="card"><h3>Offline operation</h3><p>After setup, the app works without internet. Your sounds and searches stay on your machine.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Requirements</h2>
+        <p>Resonix Studio runs locally, so a reasonably modern Windows PC is all you need.</p>
+      </div>
+      <table class="spec-table">
+        <tbody>
+          <tr><th>Operating system</th><td>Windows 10 or Windows 11, 64-bit</td></tr>
+          <tr><th>Memory</th><td>8 GB RAM minimum, 16 GB recommended</td></tr>
+          <tr><th>Storage</th><td>About 10 GB free for the app, plus model downloads on first use. The optional sound pack is downloaded separately.</td></tr>
+          <tr><th>Graphics</th><td>Optional Vulkan-compatible GPU for faster local AI. CPU fallback is included, so the app works without one.</td></tr>
+          <tr><th>Internet</th><td>Needed during setup and for the first sound-generation model download. Searching, chatting and editing work offline.</td></tr>
+          <tr><th>Audio formats</th><td>WAV, MP3, OGG, FLAC, M4A, AIFF/AIF, Opus, AAC, WMA</td></tr>
+          <tr><th>Licence</th><td>One-time offline activation. No subscription, no account, no expiry.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Does Resonix Studio need internet?</summary><p>Internet is needed for setup and to download the sound-generation model the first time you generate audio. After that, searching, the AI assistant, editing and playback all work offline.</p></details>
+        <details><summary>Is it a subscription?</summary><p>No. You pay once and the licence does not expire. Future updates are included.</p></details>
+        <details><summary>How do I get my licence key?</summary><p>Message us on WhatsApp using the Buy button. We generate your key, send a PDF with your name, and share the sound-pack link.</p></details>
+        <details><summary>What if I reinstall Windows or change PC?</summary><p>Open Settings → Deactivate before moving, then enter the same key on the new installation. Keep your licence PDF or screenshot safe.</p></details>
+        <details><summary>Does the AI search my files online?</summary><p>No. It searches only the folders you add to Resonix Studio. Nothing is uploaded.</p></details>
+        <details><summary>Can I use the included sound pack in my projects?</summary><p>Yes, the pack is provided for commercial use in your projects. You may not resell the pack itself as a standalone product.</p></details>
+        <details><summary>How large is the download?</summary><p>The installer is about 1.5 GB. The sound-generation model is downloaded separately on first use, and the sound pack is a separate download.</p></details>
+        <details><summary>What if activation fails?</summary><p>Check that the key is entered exactly as shown in your PDF, then contact us on WhatsApp. We will verify and help you activate.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Ready to find sounds faster?</h2>
+      <p>Download the installer, then message us on WhatsApp for your licence key.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/naimhossain332332-a11y/resonixstudio-website/releases/latest/download/ResonixStudio-Setup.exe">Download installer</a>
+        <a class="btn btn-light" href="https://wa.me/8801992689794?text=Hi%21%20I%20want%20to%20buy%20a%20Resonix%20Studio%20licence%20key.">Buy on WhatsApp</a>
+      </div>
+      <small>Windows 10/11 · 64-bit · One-time licence</small>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Resonix Studio. Licensed, not sold.</div>
+    <div class="footer-links">
+      <a href="https://wa.me/8801992689794?text=Hi%21%20I%20have%20a%20question%20about%20Resonix%20Studio.">Support</a>
+      <a href="eula.html">EULA</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refund policy</a>
+    </div>
   </div>
-  <p>&copy; 2026 Resonix Studio. All rights reserved.</p>
-  <p style="margin-top:8px;font-size:11px">Powered by MOSS-SoundEffect 2.0 (Apache 2.0 License) | Resonix Studio is licensed, not sold.</p>
 </footer>
 
 </body>
