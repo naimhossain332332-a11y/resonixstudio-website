@@ -4,7 +4,6 @@ Resonix Studio is a Windows desktop app for searching, organising, editing and g
 
 - **Website:** https://naimhossain332332-a11y.github.io/resonixstudio-website/
 - **Download:** https://github.com/naimhossain332332-a11y/resonixstudio-website/releases/latest/download/ResonixStudio-Setup.exe
-- **Free 10,000-sound pack (free forever for everyone):** https://mega.nz/folder/r4AQlY7A#8iYWcxD_D0FMCstAGIErWA
 - **Support / orders:** https://wa.me/8801992689794
 
 This repository contains the marketing website and release assets only. The application source code, licence secrets, sales records and AI models are **not** published here.
@@ -65,7 +64,7 @@ This repository contains the marketing website and release assets only. The appl
 Resonix Studio uses a **one-time offline licence**.
 
 1. Order on WhatsApp; payment by bKash, Nagad or bank transfer.
-2. The buyer receives a personal licence PDF containing their name and licence key, plus the 10,000-sound pack link. The pack itself is free forever for everyone and is also linked at the top of the website.
+2. The buyer receives a personal licence PDF containing their name, licence key and the 10,000-sound pack link. The pack is included with the licence and is not listed separately on the website.
 3. On first launch the key is entered once and verified offline. It never expires and needs no account.
 4. The buyer should save the PDF, take a screenshot or note the key.
 5. To move to another PC, use **Settings → Deactivate** first, then activate with the same key.
