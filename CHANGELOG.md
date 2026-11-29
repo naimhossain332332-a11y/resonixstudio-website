@@ -10,7 +10,7 @@ First stable public release of Resonix Studio on this repository.
 - Waveform player with zoom/pan, region selection and drag-out to other apps
 - Non-destructive editing, favorites and playlists
 - In-place library indexing with duplicate detection and full index controls
-- Local-first operation: no account, no cloud processing, no telemetry
+- Fully offline operation: no account, no cloud processing, no telemetry, no internet required
 - One-time offline licence activation with deactivate-to-move support
 - Website rewritten in a simple, clean, fully responsive layout
 - EULA, Privacy Policy and Refund Policy added

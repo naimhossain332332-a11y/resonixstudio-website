@@ -47,15 +47,17 @@ This repository contains the marketing website and release assets only. The appl
 - Formats: WAV, MP3, OGG, FLAC, M4A, AIFF/AIF, Opus, AAC, WMA
 - Native window, resizable panels, collapsible sidebar
 - Clean shutdown of all local services and a Windows safety net for child processes
-- No account, no cloud processing, no telemetry
+- No account, no cloud processing, no telemetry, no internet required
 
 ## Requirements
 
 - Windows 10 or 11, 64-bit
-- 8 GB RAM minimum (16 GB recommended)
-- About 10 GB free storage for the app, plus model downloads on first use
-- Optional Vulkan-compatible GPU; CPU fallback included
-- Internet for setup and the first sound-generation model download
+- 4-core CPU — Intel Core i5 (8th generation) or AMD Ryzen 5 (2000 series) or newer
+- 8 GB RAM minimum; 16 GB recommended for AI sound generation and large libraries
+- About 12 GB free storage; 25 GB recommended for a large sound library
+- Integrated graphics are fine; an optional Vulkan-compatible GPU speeds up local AI
+- Display: 1366 × 768 or higher
+- Internet is not required. Installation, activation and all AI features work fully offline
 
 ## Licence and activation
 
