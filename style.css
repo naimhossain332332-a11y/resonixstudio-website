@@ -16,6 +16,25 @@
 
 * { box-sizing: border-box; }
 
+.topbar {
+  background: linear-gradient(90deg, rgba(139, 124, 255, 0.22), rgba(212, 160, 23, 0.2));
+  border-bottom: 1px solid rgba(212, 160, 23, 0.32);
+  color: #f0d99a;
+  text-align: center;
+  font-size: 14px;
+  padding: 9px 16px;
+}
+
+.topbar a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 6px;
+}
+
+.topbar a:hover { color: #f0d99a; }
+
 html { scroll-behavior: smooth; }
 
 body {
