@@ -3,10 +3,12 @@
 Resonix Studio is a Windows desktop app for searching, organising, editing and generating sounds. It runs locally: your audio files stay on your PC and all processing happens offline.
 
 - **Website:** https://naimhossain332332-a11y.github.io/resonixstudio-website/
-- **Download:** https://github.com/naimhossain332332-a11y/resonixstudio-website/releases/latest/download/ResonixStudio-Setup.exe
-- **Support / orders:** https://wa.me/8801992689794
+- **Download (free):** https://github.com/naimhossain332332-a11y/Resonix-Studio/releases/download/v2.1.1/ResonixStudio-Setup.exe
+- **Free 10,000-sound pack:** https://mega.nz/folder/r4AQlY7A#8iYWcxD_D0FMCstAGIErWA
+- **Source code:** https://github.com/naimhossain332332-a11y/Resonix-Studio
+- **Support:** https://wa.me/8801992689794
 
-This repository contains the marketing website and release assets only. The application source code, licence secrets, sales records and AI models are **not** published here.
+This repository contains the marketing website only. The application itself is **free and open source (GPL-3.0)** and lives in the [Resonix-Studio](https://github.com/naimhossain332332-a11y/Resonix-Studio) repository. There are no prices, licence keys, sales records or secrets on this website. AI models are downloaded/verified by the app's own setup — they are not stored here.
 
 ## Features
 
@@ -35,7 +37,7 @@ This repository contains the marketing website and release assets only. The appl
 - Customizable keyboard shortcuts with reset
 
 ### Generation and editing
-- Text-to-sound generation with MOSS-SoundEffect 2.0: prompt, duration, quality, guidance, seed, up to four variations and cancel
+- Text-to-sound generation with Stable Audio 3 Small SFX via audio.cpp (Powered by Stability AI): prompt, whole-second duration, optional AI prompt refinement, progress and cancel
 - Generated files kept separate from the library, with waveforms and file actions
 - Non-destructive editing: normalize, fades, silence trim, mono, speed changes, rumble reduction, muffle and hiss removal
 - Favorites and playlists
@@ -47,7 +49,7 @@ This repository contains the marketing website and release assets only. The appl
 - Formats: WAV, MP3, OGG, FLAC, M4A, AIFF/AIF, Opus, AAC, WMA
 - Native window, resizable panels, collapsible sidebar
 - Clean shutdown of all local services and a Windows safety net for child processes
-- No account, no cloud processing, no telemetry, no internet required
+- No account, no cloud processing, no telemetry; fully offline after setup (one-time model download on first Create in the free installer)
 
 ## Requirements
 
@@ -57,24 +59,21 @@ This repository contains the marketing website and release assets only. The appl
 - About 12 GB free storage; 25 GB recommended for a large sound library
 - Integrated graphics are fine; an optional Vulkan-compatible GPU speeds up local AI
 - Display: 1366 × 768 or higher
-- Internet is not required. Installation, activation and all AI features work fully offline
+- Internet is needed once for the free installer's first-Create model download; after setup all AI features work fully offline
 
-## Licence and activation
+## Licence — free & open source
 
-Resonix Studio uses a **one-time offline licence**.
+Resonix Studio is **free software under the GNU GPL-3.0 licence**. There is no price, no licence key, no activation and no account.
 
-1. Order on WhatsApp; payment by bKash, Nagad or bank transfer.
-2. The buyer receives a personal licence PDF containing their name, licence key and the 10,000-sound pack link. The pack is included with the licence and is not listed separately on the website.
-3. On first launch the key is entered once and verified offline. It never expires and needs no account.
-4. The buyer should save the PDF, take a screenshot or note the key.
-5. To move to another PC, use **Settings → Deactivate** first, then activate with the same key.
-
-The seller's mobile licence generator is private and is not part of this repository. No signing keys or sales data are stored here.
+1. Download the free v2.1.1 installer from the [Resonix-Studio releases](https://github.com/naimhossain332332-a11y/Resonix-Studio/releases/tag/v2.1.1), or install from source with `setup.bat`.
+2. Just run it — nothing to activate, nothing to pay, nothing that expires. Moving to another PC just means installing again.
+3. The free 10,000-sound pack is a separate download: https://mega.nz/folder/r4AQlY7A#8iYWcxD_D0FMCstAGIErWA
+4. Source code, `LICENSE` (GPL-3.0) and third-party model notices are in the [Resonix-Studio repository](https://github.com/naimhossain332332-a11y/Resonix-Studio).
 
 ## Legal
 
-- [End User Licence Agreement](eula.html)
+- [Licence (GPL-3.0) summary](eula.html)
 - [Privacy Policy](privacy.html)
-- [Refund Policy](refund.html)
+- [Refund Policy](refund.html) (no payments are taken)
 
-Licensed, not sold. © 2026 Resonix Studio.
+Free software under GPL-3.0. © 2026 Resonix Studio.

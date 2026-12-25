@@ -1,5 +1,13 @@
 # Changelog
 
+## Website update — free & open-source release (25 December 2026)
+
+- Resonix Studio is now published **free and open source under GPL-3.0**; all pricing, licence-key and activation content removed from the website
+- Download button now points to the single-file v2.1.1 installer in the [Resonix-Studio](https://github.com/naimhossain332332-a11y/Resonix-Studio) repository (1,827,086,874 bytes, SHA-256 `8035DDB6…B47AD`)
+- Free 10,000-sound pack download (MEGA) linked on the website again
+- Generation described correctly as Stable Audio 3 Small SFX via audio.cpp (Powered by Stability AI), replacing the old MOSS text
+- EULA replaced with a GPL-3.0 summary; Privacy and Refund pages updated (no payments are taken)
+
 ## v1.0.0 — stable release
 
 First stable public release of Resonix Studio on this repository.
