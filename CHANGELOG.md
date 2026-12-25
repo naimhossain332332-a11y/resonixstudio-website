@@ -1,5 +1,10 @@
 # Changelog
 
+## Website redesign — Liquid Glass UI (25 December 2026)
+
+- Homepage and legal pages redesigned to match the app's Liquid Glass UI (dark frosted glass, aurora glows in app colours `#090a11` / `#6e6bff` / `#35b4ff`)
+- Same content, links and facts kept exactly: free GPL-3.0, v2.1.1 single installer, free 10,000-sound pack, no pricing or licence keys
+
 ## Website update — free & open-source release (25 December 2026)
 
 - Resonix Studio is now published **free and open source under GPL-3.0**; all pricing, licence-key and activation content removed from the website

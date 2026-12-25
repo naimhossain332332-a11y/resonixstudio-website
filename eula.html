@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Licence (GPL-3.0) — Resonix Studio</title>
   <link rel="icon" href="resonix.png">
+  <meta name="theme-color" content="#090a11">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="resonix.png" alt="Resonix Studio logo"> Resonix Studio</a>
-    <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="resonix.png" alt="" width="34" height="34"> Resonix Studio</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span> Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html#features">Features</a>
       <a href="index.html#licence">Licence</a>
       <a href="index.html#faq">FAQ</a>
@@ -20,8 +25,8 @@
   </div>
 </header>
 
-<main>
-  <section>
+<main id="main">
+  <section class="legal-section">
     <div class="wrap legal">
       <h1>Licence — GNU GPL-3.0</h1>
       <p class="updated">Last updated: 25 December 2026</p>
@@ -33,7 +38,7 @@
       <p>Under GPL-3.0 you may run, study, copy, modify and share Resonix Studio, including for commercial purposes, under the terms of that licence. Use sounds you search, edit or generate in your own creative work.</p>
 
       <h2>3. Models and third-party components</h2>
-      <p>AI models and runtimes keep their own licences, which are not changed by the GPL-3.0 licence on the Resonix code. In particular: Stable Audio 3 Small SFX is Powered by Stability AI under the Stability AI Community License; CLAP and Qwen2.5 are Apache-2.0; llama.cpp is MIT; and audio.cpp is Apache-2.0. Details are listed in <a href="https://github.com/naimhossain332332-a11y/Resonix-Studio/blob/main/THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a> in the source repository.</p>
+      <p>AI models and runtimes keep their own licences, which are not changed by the GPL-3.0 licence on the Resonix code. In particular: Stable Audio 3 Small SFX is Powered by Stability AI under the Stability AI Community License; CLAP and the local LLM are Apache-2.0; llama.cpp is MIT; and audio.cpp is Apache-2.0. Details are listed in <a href="https://github.com/naimhossain332332-a11y/Resonix-Studio/blob/main/THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a> in the source repository.</p>
 
       <h2>4. Free sound pack</h2>
       <p>The optional 10,000-sound pack is a separate free download (hosted on MEGA) and is not part of the GPL-3.0 app release. You may use its sounds in your projects, including commercial work, but you may not resell the pack itself as a standalone product.</p>
@@ -51,6 +56,31 @@
     </div>
   </section>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Resonix Studio · Free software under GPL-3.0</div>
+    <div class="footer-links">
+      <a href="https://github.com/naimhossain332332-a11y/Resonix-Studio">Source code</a>
+      <a href="eula.html">Licence (GPL-3.0)</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refunds</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+  function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); }
+  });
+})();
+</script>
 
 </body>
 </html>
