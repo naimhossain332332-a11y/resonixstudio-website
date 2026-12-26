@@ -1,9 +1,11 @@
 # Changelog
 
-## Website redesign — Liquid Glass UI (25 December 2026)
+## Website UI update — Resonix_Website_Updated design (26 December 2026)
 
-- Homepage and legal pages redesigned to match the app's Liquid Glass UI (dark frosted glass, aurora glows in app colours `#090a11` / `#6e6bff` / `#35b4ff`)
-- Same content, links and facts kept exactly: free GPL-3.0, v2.1.1 single installer, free 10,000-sound pack, no pricing or licence keys
+- Replaced the website UI with the updated design from `Resonix_Website_Updated.zip`, including new 2160×1350 app screenshots
+- Preview captions now say “Sound Agent” / “Search”, matching the current app (the feature cards keep the detailed descriptions)
+- Control-panel text regions, announcement bar and the GoatCounter visit counter were re-applied on this design (panel editing and visit counting keep working)
+- Previous Liquid Glass design backed up outside the repository before the swap
 
 ## Website update — free & open-source release (25 December 2026)
 
